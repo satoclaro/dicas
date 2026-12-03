@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ativação de Streamings | Claro tv+</title>
+  <style>
+    :root {
+      --claro-red: #e31c1c;
+      --claro-red-dark: #b81212;
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #59636e;
+      --border-light: #e2e6ec;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 136px;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    /* Cabeçalho Fixo com Título e Atalhos */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, var(--claro-red) 0%, var(--claro-red-dark) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .header-brand {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 16px 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .claro-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--claro-red);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: -0.3px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .header-title-wrap h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.2px;
+    }
+
+    .header-title-wrap p {
+      font-size: 0.78rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    /* Barra Horizontal de Atalhos */
+    .shortcuts-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .shortcuts-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .shortcuts-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .shortcut-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ffffff;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+
+    .shortcut-pill:active {
+      transform: scale(0.96);
+    }
+
+    .shortcut-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .shortcut-pill .ch-tag {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .pill-netflix { background: #141414; }
+    .pill-netflix .dot { background: #e50914; }
+
+    .pill-globoplay { background: #fb5607; }
+    .pill-globoplay .dot { background: #ffffff; }
+
+    .pill-hbomax { background: #261447; }
+    .pill-hbomax .dot { background: #9b5de5; }
+
+    .pill-appletv { background: #1c1c1e; }
+    .pill-appletv .dot { background: #a1a1aa; }
+
+    .pill-disney { background: #0c2340; }
+    .pill-disney .dot { background: #38bdf8; }
+
+    .pill-prime { background: #006699; }
+    .pill-prime .dot { background: #38bdf8; }
+
+    .pill-box { background: var(--claro-red); }
+    .pill-box .dot { background: #ffffff; }
+
+    /* Container Principal */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Banner Hero Inicial (como na foto 8) */
+    .hero-banner {
+      background: linear-gradient(145deg, #e61c1c 0%, #b51010 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      flex-shrink: 0;
+    }
+
+    .hero-banner h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .hero-banner p {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      opacity: 0.95;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-hero-primary {
+      display: block;
+      text-align: center;
+      background: #ffffff;
+      color: var(--claro-red-dark);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 13px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-hero-secondary {
+      display: block;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.25);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 13px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Cards de Streaming */
+    .streamings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .streamings-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-actions {
+        flex-direction: row;
+      }
+      .btn-hero-primary, .btn-hero-secondary {
+        flex: 1;
+      }
+    }
+
+    .streaming-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .streaming-card.highlight-target {
+      box-shadow: 0 0 0 3px var(--claro-red), var(--shadow-md);
+    }
+
+    /* Imagem no lugar do nome da seção */
+    .card-cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #111827;
+      overflow: hidden;
+    }
+
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* Campo com a informação da Box Claro tv+ */
+    .box-info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .box-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #181c24;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      width: 100%;
+      justify-content: center;
+    }
+
+    .box-pill svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Lista Numerada do Passo a Passo */
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 0.9rem;
+      color: #2b3138;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fde8e8;
+      color: var(--claro-red-dark);
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-item:last-child .step-num {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .alert-globo {
+      background: #fff7ed;
+      border-left: 4px solid #f97316;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: #9a3412;
+      margin-bottom: 16px;
+    }
+
+    /* Botão de Copiar para WhatsApp */
+    .btn-copy-wpp {
+      width: 100%;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-copy-wpp:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-copy-wpp.copied {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #16a34a;
+    }
+
+    /* Seção Box Claro tv+ / Ativado por Controle Remoto */
+    .box-section {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+    }
+
+    .box-section-banner {
+      width: 100%;
+      background: #141414;
+    }
+
+    .box-section-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 360px;
+      object-fit: cover;
+    }
+
+    .box-section-content {
+      padding: 20px 18px 24px;
+    }
+
+    .box-section-header {
+      margin-bottom: 16px;
+    }
+
+    .box-section-header span {
+      display: inline-block;
+      background: #fde8e8;
+      color: var(--claro-red-dark);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+    }
+
+    .box-section-header h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .box-section-header p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .channels-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .channel-tile {
+      background: #fafafa;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tile-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .tile-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .tile-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .tile-number {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--claro-red);
+      line-height: 1.1;
+    }
+
+    /* Rodapé */
+    .footer {
+      background: #141821;
+      color: #cbd5e1;
+      padding: 24px 16px;
+      margin-top: 12px;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--claro-red);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .footer-brand strong {
+      color: #ffffff;
+      font-size: 0.88rem;
+      display: block;
+    }
+
+    .footer-ref {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      word-break: break-all;
+    }
+
+    /* Botão Voltar ao Topo */
+    .btn-top {
+      position: fixed;
+      bottom: 20px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--claro-red);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 14px rgba(227, 28, 28, 0.4);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho com Título Somente "Ativação de Streamings" e Atalhos -->
+  <header class="top-header" id="topo">
+    <div class="header-brand">
+      <div class="claro-badge">claro</div>
+      <div class="header-title-wrap">
+        <h1>Ativação de Streamings</h1>
+        <p>Selecione o streaming abaixo para ir direto ao passo a passo</p>
+      </div>
+    </div>
+
+    <nav class="shortcuts-bar" aria-label="Atalhos de ativação">
+      <div class="shortcuts-inner">
+        <a href="#sec-netflix" class="shortcut-pill pill-netflix" data-target="sec-netflix">
+          <span class="dot"></span> Netflix <span class="ch-tag">CH 830</span>
+        </a>
+        <a href="#sec-globoplay" class="shortcut-pill pill-globoplay" data-target="sec-globoplay">
+          <span class="dot"></span> Globoplay <span class="ch-tag">CH 811/831</span>
+        </a>
+        <a href="#sec-hbomax" class="shortcut-pill pill-hbomax" data-target="sec-hbomax">
+          <span class="dot"></span> HBO Max <span class="ch-tag">CH 833</span>
+        </a>
+        <a href="#sec-appletv" class="shortcut-pill pill-appletv" data-target="sec-appletv">
+          <span class="dot"></span> Apple TV <span class="ch-tag">CH 839</span>
+        </a>
+        <a href="#sec-disney" class="shortcut-pill pill-disney" data-target="sec-disney">
+          <span class="dot"></span> Disney+ <span class="ch-tag">CH 835</span>
+        </a>
+        <a href="#sec-prime" class="shortcut-pill pill-prime" data-target="sec-prime">
+          <span class="dot"></span> Amazon Prime <span class="ch-tag">CH 832</span>
+        </a>
+        <a href="#sec-box" class="shortcut-pill pill-box" data-target="sec-box">
+          <span class="dot"></span> Controle Remoto
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Banner Principal (sem a seção Informações e Dicas Importantes abaixo) -->
+    <section class="hero-banner">
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        PORTAL CLARO TV+ • ORIENTAÇÃO AO CLIENTE
+      </div>
+      <h2>Ative os seus streamings na Claro.</h2>
+      <p>
+        Cliente Claro tv+ tem acesso aos melhores streamings! Ative os streamings inclusos direto no <strong>App Claro tv+</strong> ou <strong>Minha Claro</strong> e comece a maratonar agora mesmo.
+      </p>
+      <div class="hero-actions">
+        <a href="#sec-netflix" class="btn-hero-primary">Ver passo a passo por streaming</a>
+        <a href="#sec-box" class="btn-hero-secondary">Ativar direto na Box Claro tv+</a>
+      </div>
+    </section>
+
+    <!-- Seções Individuais de Streaming (Foto no lugar do nome + Campo da Box Claro tv+) -->
+    <section class="streamings-grid">
+
+      <!-- NETFLIX -->
+      <article class="streaming-card" id="sec-netflix">
+        <div class="card-cover">
+          <img src="assets/netflix.webp" alt="Netflix - Dom de Iludir" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="box-info-row">
+            <div class="box-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="13" rx="2"></rect>
+                <path d="M8 21h8M12 17v4"></path>
+              </svg>
+              Box Claro tv+: Canal 830
+            </div>
+          </div>
+
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <span>Acesse o aplicativo <strong>Minha Claro</strong> (ou App Claro tv+) e vá até o menu <strong>Apps e assinaturas</strong>.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <span>Encontre o ícone do <strong>Netflix</strong> e clique em <strong>Ativar</strong>.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <span>Verifique sua identidade com a <strong>biometria facial</strong> seguindo as instruções na tela e aguarde a solicitação ser processada.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">4</span>
+              <span>Você será redirecionado para a página oficial da plataforma. Utilize uma <strong>conta já existente</strong> (mesmo e-mail para manter perfis) ou crie seu login e senha.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">5</span>
+              <span><strong>Pronto!</strong> Sua conta já está ativa e você pode aproveitar os conteúdos no app ou pelo <strong>Canal 830</strong> na Box.</span>
+            </li>
+          </ol>
+
+          <button type="button" class="btn-copy-wpp" data-streaming="Netflix" data-canal="Canal 830">
+            Copiar passo a passo (WhatsApp)
+          </button>
+        </div>
+      </article>
+
+      <!-- GLOBOPLAY -->
+      <article class="streaming-card" id="sec-globoplay">
+        <div class="card-cover">
+          <img src="assets/globoplay.webp" alt="Globoplay - Arcanjo Renegado" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="box-info-row">
+            <div class="box-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="13" rx="2"></rect>
+                <path d="M8 21h8M12 17v4"></path>
+              </svg>
+              Box Claro tv+: Canal 811 ou 831
+            </div>
+          </div>
+
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <span>Acesse o aplicativo <strong>Minha Claro</strong> (ou App Claro tv+) e vá até o menu <strong>Apps e assinaturas</strong>.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <span>Encontre o ícone do <strong>Globoplay</strong> e clique em <strong>Ativar</strong>.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <span>Verifique sua identidade com a <strong>biometria facial</strong> seguindo as instruções na tela e aguarde o processamento.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">4</span>
+              <span>Você será redirecionado para a página do Globoplay. Utilize sua Conta Globo já existente ou crie seu login e senha.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">5</span>
+              <span><strong>Pronto!</strong> Sua conta já está ativa e você pode assistir no app ou pelos <strong>Canais 811 / 831</strong> na Box.</span>
+            </li>
+          </ol>
+
+          <div class="alert-globo">
+            <strong>Atenção:</strong> Caso já possua assinatura avulsa ativa, gerencie ou cancele a cobrança anterior em <strong>minhaconta.globo.com</strong>.
+          </div>
+
+          <button type="button" class="btn-copy-wpp" data-streaming="Globoplay" data-canal="Canal 811 ou 831">
+            Copiar passo a passo (WhatsApp)
+          </button>
+        </div>
+      </article>
+
+      <!-- HBO MAX -->
+      <article class="streaming-card" id="sec-hbomax">
+        <div class="card-cover">
+          <img src="assets/hbo-max.webp" alt="HBO Max - Cidade de Deus: A Luta Não Para" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="box-info-row">
+            <div class="box-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="13" rx="2"></rect>
+                <path d="M8 21h8M12 17v4"></path>
+              </svg>
+              Box Claro tv+: Canal 833
+            </div>
+          </div>
+
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <span>Acesse o aplicativo <strong>Minha Claro</strong> (ou App Claro tv+) e vá até o menu <strong>Apps e assinaturas</strong>.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <span>Encontre o ícone da <strong>HBO Max</strong> e clique em <strong>Ativar</strong>.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <span>Verifique sua identidade com a <strong>biometria facial</strong> seguindo as instruções na tela e aguarde a solicitação ser processada.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">4</span>
+              <span>Você será redirecionado para a página da HBO Max. Utilize uma conta já existente ou crie seu login e senha.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">5</span>
+              <span><strong>Pronto!</strong> Sua conta já está ativa e você pode aproveitar os conteúdos no app ou pelo <strong>Canal 833</strong> na Box.</span>
+            </li>
+          </ol>
+
+          <button type="button" class="btn-copy-wpp" data-streaming="HBO Max" data-canal="Canal 833">
+            Copiar passo a passo (WhatsApp)
+          </button>
+        </div>
+      </article>
+
+      <!-- APPLE TV -->
+      <article class="streaming-card" id="sec-appletv">
+        <div class="card-cover">
+          <img src="assets/apple-tv.webp" alt="Apple TV - Noturno" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="box-info-row">
+            <div class="box-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="13" rx="2"></rect>
+                <path d="M8 21h8M12 17v4"></path>
+              </svg>
+              Box Claro tv+: Canal 839
+            </div>
+          </div>
+
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <span>Acesse o aplicativo <strong>Minha Claro</strong> (ou App Claro tv+) e vá até o menu <strong>Apps e assinaturas</strong>.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <span>Encontre o ícone do <strong>Apple TV</strong> e clique em <strong>Ativar</strong>.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <span>Verifique sua identidade com a <strong>biometria facial</strong> seguindo as instruções na tela e aguarde o processamento.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">4</span>
+              <span>Você será redirecionado para a página do Apple TV. Utilize seu ID Apple existente ou crie seu login e senha.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">5</span>
+              <span><strong>Pronto!</strong> Sua conta já está ativa e você pode assistir no app ou pelo <strong>Canal 839</strong> na Box.</span>
+            </li>
+          </ol>
+
+          <button type="button" class="btn-copy-wpp" data-streaming="Apple TV" data-canal="Canal 839">
+            Copiar passo a passo (WhatsApp)
+          </button>
+        </div>
+      </article>
+
+      <!-- DISNEY+ -->
+      <article class="streaming-card" id="sec-disney">
+        <div class="card-cover">
+          <img src="assets/disney-plus.webp" alt="Disney+ - Percy Jackson e os Olimpianos" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="box-info-row">
+            <div class="box-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="13" rx="2"></rect>
+                <path d="M8 21h8M12 17v4"></path>
+              </svg>
+              Box Claro tv+: Canal 835
+            </div>
+          </div>
+
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <span>Acesse o aplicativo <strong>Minha Claro</strong> (ou App Claro tv+) e vá até o menu <strong>Apps e assinaturas</strong>.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <span>Encontre o ícone do <strong>Disney+</strong> e clique em <strong>Ativar</strong>.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <span>Verifique sua identidade com a <strong>biometria facial</strong> seguindo as instruções na tela e aguarde a solicitação ser processada.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">4</span>
+              <span>Você será redirecionado para a página do Disney+. Utilize uma conta já existente ou crie seu login e senha.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">5</span>
+              <span><strong>Pronto!</strong> Sua conta já está ativa e você pode aproveitar os conteúdos no app ou pelo <strong>Canal 835</strong> na Box.</span>
+            </li>
+          </ol>
+
+          <button type="button" class="btn-copy-wpp" data-streaming="Disney+" data-canal="Canal 835">
+            Copiar passo a passo (WhatsApp)
+          </button>
+        </div>
+      </article>
+
+      <!-- AMAZON PRIME -->
+      <article class="streaming-card" id="sec-prime">
+        <div class="card-cover">
+          <img src="assets/amazon-prime.webp" alt="Amazon Prime - O Senhor dos Anéis: Os Anéis de Poder" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="box-info-row">
+            <div class="box-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="13" rx="2"></rect>
+                <path d="M8 21h8M12 17v4"></path>
+              </svg>
+              Box Claro tv+: Canal 832
+            </div>
+          </div>
+
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <span>Acesse o aplicativo <strong>Minha Claro</strong> (ou App Claro tv+) e vá até o menu <strong>Apps e assinaturas</strong>.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <span>Encontre o ícone da <strong>Amazon Prime</strong> e clique em <strong>Ativar</strong>.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <span>Verifique sua identidade com a <strong>biometria facial</strong> seguindo as instruções na tela e aguarde o processamento.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">4</span>
+              <span>Você será redirecionado para a página da Amazon Prime. Utilize uma conta já existente ou crie seu login e senha.</span>
+            </li>
+            <li class="step-item">
+              <span class="step-num">5</span>
+              <span><strong>Pronto!</strong> Sua conta já está ativa e você pode aproveitar os conteúdos no app ou pelo <strong>Canal 832</strong> na Box.</span>
+            </li>
+          </ol>
+
+          <button type="button" class="btn-copy-wpp" data-streaming="Amazon Prime" data-canal="Canal 832">
+            Copiar passo a passo (WhatsApp)
+          </button>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Seção Ativado por Controle Remoto (Foto 7 no topo + Grade de Canais como na Foto 10) -->
+    <section class="box-section" id="sec-box">
+      <div class="box-section-banner">
+        <img src="assets/box-controle.webp" alt="Box Claro tv+ e Controle Remoto com canais de streamings" />
+      </div>
+
+      <div class="box-section-content">
+        <div class="box-section-header">
+          <span>Ativado por controle remoto</span>
+          <h3>Streamings na sua Box Claro tv+</h3>
+          <p>Acesse o canal dedicado de cada streaming pelo controle remoto e siga as instruções na tela para ativar.</p>
+        </div>
+
+        <div class="channels-grid">
+          <div class="channel-tile">
+            <span class="tile-dot" style="background: #e50914;"></span>
+            <span class="tile-name">Netflix</span>
+            <span class="tile-label">Canal</span>
+            <span class="tile-number">830</span>
+          </div>
+
+          <div class="channel-tile">
+            <span class="tile-dot" style="background: #fb5607;"></span>
+            <span class="tile-name">Globoplay</span>
+            <span class="tile-label">Canal</span>
+            <span class="tile-number">811 / 831</span>
+          </div>
+
+          <div class="channel-tile">
+            <span class="tile-dot" style="background: #0099cc;"></span>
+            <span class="tile-name">Amazon Prime</span>
+            <span class="tile-label">Canal</span>
+            <span class="tile-number">832</span>
+          </div>
+
+          <div class="channel-tile">
+            <span class="tile-dot" style="background: #7c3aed;"></span>
+            <span class="tile-name">HBO Max</span>
+            <span class="tile-label">Canal</span>
+            <span class="tile-number">833</span>
+          </div>
+
+          <div class="channel-tile">
+            <span class="tile-dot" style="background: #2563eb;"></span>
+            <span class="tile-name">Disney+</span>
+            <span class="tile-label">Canal</span>
+            <span class="tile-number">835</span>
+          </div>
+
+          <div class="channel-tile">
+            <span class="tile-dot" style="background: #334155;"></span>
+            <span class="tile-name">Apple TV</span>
+            <span class="tile-label">Canal</span>
+            <span class="tile-number">839</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-badge">claro</div>
+        <div>
+          <strong>Ativação de Streamings • Claro tv+</strong>
+        </div>
+      </div>
+      <div class="footer-ref">
+        Referência oficial: claro.com.br/claro-tv-mais/ativar-streamings
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="btn-top" id="btnTop" aria-label="Voltar ao topo" title="Voltar ao topo">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script>
+    // Destaque suave no card selecionado pelos atalhos
+    document.querySelectorAll('.shortcut-pill').forEach(link => {
+      link.addEventListener('click', () => {
+        const targetId = link.getAttribute('data-target');
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+
+        document.querySelectorAll('.highlight-target').forEach(el => el.classList.remove('highlight-target'));
+        targetEl.classList.add('highlight-target');
+        setTimeout(() => {
+          targetEl.classList.remove('highlight-target');
+        }, 1800);
+      });
+    });
+
+    // Botão Voltar ao Topo
+    document.getElementById('btnTop').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Copiar instruções formatadas para WhatsApp
+    document.querySelectorAll('.btn-copy-wpp').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const streaming = btn.getAttribute('data-streaming');
+        const canal = btn.getAttribute('data-canal');
+
+        const texto =
+`*Ativação ${streaming} - Claro tv+*
+
+1️⃣ Acesse o aplicativo *Minha Claro* (ou App Claro tv+) e vá até *Apps e assinaturas*.
+2️⃣ Encontre o ícone *${streaming}* e toque em *Ativar*.
+3️⃣ Faça a validação por *biometria facial* seguindo as instruções na tela.
+4️⃣ Na página oficial da plataforma, entre com uma conta já existente ou crie seu login e senha.
+5️⃣ *Pronto!* Sua assinatura já estará liberada no app e na Box Claro tv+ (*${canal}*).`;
+
+        try {
+          await navigator.clipboard.writeText(texto);
+          const originalText = btn.textContent;
+          btn.textContent = '✓ Copiado para enviar no WhatsApp!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.classList.remove('copied');
+          }, 2200);
+        } catch (err) {
+          alert('Não foi possível copiar automaticamente. Selecione o texto manualmente.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
