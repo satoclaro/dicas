@@ -1,610 +1,95 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guia Didático: Internet Coaxial (HFC) vs. Fibra Óptica (GPON)</title>
-    <style>
-        :root {
-            --primary: #0f172a;
-            --secondary: #334155;
-            --accent-hfc: #d97706;
-            --accent-hfc-bg: #fef3c7;
-            --accent-gpon: #0284c7;
-            --accent-gpon-bg: #e0f2fe;
-            --bg-light: #f8fafc;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
-
-        header {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: white;
-            padding: 3rem 1.5rem;
-            text-align: center;
-            border-bottom: 4px solid var(--accent-gpon);
-        }
-
-        header h1 {
-            font-size: 2.2rem;
-            margin-bottom: 0.75rem;
-            letter-spacing: -0.02em;
-        }
-
-        header p {
-            max-width: 750px;
-            margin: 0 auto;
-            color: #cbd5e1;
-            font-size: 1.1rem;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-        }
-
-        section {
-            margin-bottom: 3rem;
-        }
-
-        h2 {
-            font-size: 1.6rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--border);
-        }
-
-        h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.75rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-        }
-
-        .card.hfc {
-            border-top: 5px solid var(--accent-hfc);
-        }
-
-        .card.gpon {
-            border-top: 5px solid var(--accent-gpon);
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-        }
-
-        .badge-hfc {
-            background-color: var(--accent-hfc-bg);
-            color: var(--accent-hfc);
-        }
-
-        .badge-gpon {
-            background-color: var(--accent-gpon-bg);
-            color: var(--accent-gpon);
-        }
-
-        ul {
-            padding-left: 1.25rem;
-            margin-top: 0.75rem;
-        }
-
-        li {
-            margin-bottom: 0.5rem;
-        }
-
-        /* Diagrama SVG Responsivo */
-        .diagram-box {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-top: 1rem;
-            overflow-x: auto;
-        }
-
-        svg {
-            width: 100%;
-            min-width: 700px;
-            height: auto;
-            display: block;
-            margin: 0 auto;
-        }
-
-        /* Tabela Comparativa */
-        .table-wrapper {
-            overflow-x: auto;
-            background: var(--card-bg);
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-        }
-
-        th, td {
-            padding: 1rem 1.25rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        th {
-            background-color: #f1f5f9;
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        tr:hover {
-            background-color: #f8fafc;
-        }
-
-        /* Simulador Interativo */
-        .simulator {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-        }
-
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-            align-items: center;
-        }
-
-        .control-group {
-            flex: 1;
-            min-width: 240px;
-        }
-
-        label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        select, input[type="range"] {
-            width: 100%;
-            padding: 0.5rem;
-            border-radius: 6px;
-            border: 1px solid #cbd5e1;
-            font-size: 1rem;
-        }
-
-        .sim-results {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-        }
-
-        .metric-bar-bg {
-            width: 100%;
-            height: 14px;
-            background: #e2e8f0;
-            border-radius: 7px;
-            overflow: hidden;
-            margin: 0.5rem 0;
-        }
-
-        .metric-bar-fill {
-            height: 100%;
-            transition: width 0.4s ease;
-        }
-
-        .faq-item {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            margin-bottom: 0.75rem;
-            padding: 1rem 1.25rem;
-        }
-
-        .faq-item summary {
-            font-weight: 600;
-            cursor: pointer;
-            color: var(--primary);
-        }
-
-        .faq-item p {
-            margin-top: 0.75rem;
-            color: var(--secondary);
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid var(--border);
-            margin-top: 2rem;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imagem Aleatória</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+  </style>
 </head>
 <body>
+  <img id="foto" alt="">
 
-<header>
-    <h1>Internet Coaxial (HFC) vs. Fibra Óptica (GPON)</h1>
-    <p>Entenda de forma visual e técnica como os dados chegam até a sua casa, quais são as diferenças na infraestrutura e como cada tecnologia impacta velocidade, latência e estabilidade.</p>
-</header>
+  <script>
+    const pasta = 'imagens/';
+    const imagens = [
+      'foto1.jpg',
+      'foto2.jpg',
+      'foto3.png',
+      'foto4.webp'
+    ];
 
-<div class="container">
+    const imgEl = document.getElementById('foto');
+    const storageKey = 'ultima_imagem_idx';
 
-    <!-- Seção 1: O que são -->
-    <section>
-        <h2>1. Fundamentos das Tecnologias</h2>
-        <div class="grid-2">
-            <div class="card hfc">
-                <span class="badge badge-hfc">HFC • Hybrid Fiber-Coaxial</span>
-                <h3>O que é a Rede Coaxial Híbrida?</h3>
-                <p>A rede <strong>HFC (Fibra-Coaxial Híbrida)</strong> combina fibra óptica e cabos coaxiais de cobre. A operadora leva a fibra óptica da central até um equipamento no bairro chamado <strong>Nó Óptico (Optical Node)</strong>.</p>
-                <p style="margin-top: 0.75rem;">A partir desse nó no poste, o sinal luminoso é convertido em <strong>sinal elétrico de radiofrequência (RF)</strong> e distribuído até as residências através de cabos coaxiais (os mesmos usados originalmente na TV a cabo), utilizando o padrão <strong>DOCSIS</strong>.</p>
-                <ul>
-                    <li><strong>Meio final:</strong> Cabo coaxial metálico (cobre/alumínio).</li>
-                    <li><strong>Natureza do sinal:</strong> Elétrico / Radiofrequência.</li>
-                    <li><strong>Equipamento no cliente:</strong> Cable Modem (ex: DOCSIS 3.0 ou 3.1).</li>
-                    <li><strong>Dependência de energia:</strong> Amplificadores nos postes precisam de eletricidade na rua para manter o sinal ativo.</li>
-                </ul>
-            </div>
-
-            <div class="card gpon">
-                <span class="badge badge-gpon">GPON • Gigabit Passive Optical Network</span>
-                <h3>O que é a Fibra Óptica Pura (FTTH)?</h3>
-                <p>A tecnologia <strong>GPON</strong> é a arquitetura mais usada em redes <strong>FTTH (Fiber to the Home)</strong>, onde a fibra óptica vai de ponta a ponta: sai da central da operadora (<strong>OLT</strong>) e entra diretamente dentro da casa do cliente (<strong>ONT/ONU</strong>).</p>
-                <p style="margin-top: 0.75rem;">O termo <em>Passive</em> (Passiva) significa que não existem equipamentos elétricos ativos no caminho entre a central e sua casa — apenas divisores ópticos (<em>Splitters</em>) feitos de vidro/prisma que dividem os pulsos de luz.</p>
-                <ul>
-                    <li><strong>Meio final:</strong> Filamento de vidro ultrapura (fibra óptica).</li>
-                    <li><strong>Natureza do sinal:</strong> Pulsos de luz infravermelha (laser).</li>
-                    <li><strong>Equipamento no cliente:</strong> ONT (Optical Network Terminal).</li>
-                    <li><strong>Dependência de energia:</strong> Nenhuma na rua; apenas a central e o seu roteador precisam de luz.</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Seção 2: Arquitetura Visual -->
-    <section>
-        <h2>2. Arquitetura da Rede: Do Provedor até a Residência</h2>
-        <p>Observe no diagrama abaixo onde ocorre a diferença crucial entre as duas arquiteturas: a conversão do sinal e a presença de equipamentos ativos na rua.</p>
-        
-        <div class="diagram-box">
-            <svg viewBox="0 0 850 340" xmlns="http://www.w3.org/2000/svg">
-                <!-- Linha HFC -->
-                <text x="20" y="30" font-weight="bold" font-size="16" fill="#d97706">ARQUITETURA HFC (Híbrida Fibra + Cabo Coaxial)</text>
-                
-                <!-- Central HFC -->
-                <rect x="20" y="45" width="130" height="70" rx="8" fill="#1e293b"/>
-                <text x="85" y="75" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Central (CMTS)</text>
-                <text x="85" y="95" fill="#94a3b8" font-size="11" text-anchor="middle">Emite sinal óptico</text>
-
-                <!-- Fibra até o Nó -->
-                <line x1="150" y1="80" x2="290" y2="80" stroke="#0284c7" stroke-width="5"/>
-                <text x="220" y="70" fill="#0284c7" font-size="11" font-weight="bold" text-anchor="middle">Fibra Óptica (Luz)</text>
-
-                <!-- Nó Óptico -->
-                <rect x="290" y="45" width="140" height="70" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-                <text x="360" y="72" fill="#92400e" font-size="13" font-weight="bold" text-anchor="middle">Nó Óptico (Poste)</text>
-                <text x="360" y="90" fill="#b45309" font-size="10" text-anchor="middle">Converte Luz → Elétrico</text>
-                <text x="360" y="104" fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle">⚡ Usa energia da rua</text>
-
-                <!-- Cabo Coaxial + Amplificador -->
-                <line x1="430" y1="80" x2="530" y2="80" stroke="#d97706" stroke-width="5"/>
-                <polygon points="530,55 585,80 530,105" fill="#d97706"/>
-                <text x="550" y="84" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">AMP</text>
-                <line x1="585" y1="80" x2="680" y2="80" stroke="#d97706" stroke-width="5"/>
-                <text x="632" y="70" fill="#b45309" font-size="11" font-weight="bold" text-anchor="middle">Cabo Coaxial</text>
-
-                <!-- Casa HFC -->
-                <rect x="680" y="45" width="150" height="70" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-                <text x="755" y="75" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">Casa (Cable Modem)</text>
-                <text x="755" y="95" fill="#475569" font-size="11" text-anchor="middle">Sinal RF / DOCSIS</text>
-
-                <!-- Divisor -->
-                <line x1="20" y1="165" x2="830" y2="165" stroke="#cbd5e1" stroke-dasharray="6,6" stroke-width="2"/>
-
-                <!-- Linha GPON -->
-                <text x="20" y="205" font-weight="bold" font-size="16" fill="#0284c7">ARQUITETURA GPON (Fibra Óptica Pura - FTTH)</text>
-
-                <!-- Central OLT -->
-                <rect x="20" y="220" width="130" height="70" rx="8" fill="#1e293b"/>
-                <text x="85" y="250" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Central (OLT)</text>
-                <text x="85" y="270" fill="#94a3b8" font-size="11" text-anchor="middle">Laser GPON (2.5G/1.25G)</text>
-
-                <!-- Fibra Troncal -->
-                <line x1="150" y1="255" x2="350" y2="255" stroke="#0284c7" stroke-width="5"/>
-                <text x="250" y="245" fill="#0284c7" font-size="11" font-weight="bold" text-anchor="middle">Fibra Óptica (100% Luz)</text>
-
-                <!-- Splitter Passivo -->
-                <rect x="350" y="220" width="140" height="70" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-                <text x="420" y="247" fill="#075985" font-size="13" font-weight="bold" text-anchor="middle">Splitter Óptico (CTO)</text>
-                <text x="420" y="265" fill="#0369a1" font-size="10" text-anchor="middle">Divide feixe de luz (1:64)</text>
-                <text x="420" y="279" fill="#15803d" font-size="10" font-weight="bold" text-anchor="middle">✔ 100% Passivo (Sem energia)</text>
-
-                <!-- Fibra Drop -->
-                <line x1="490" y1="255" x2="680" y2="255" stroke="#0284c7" stroke-width="5"/>
-                <text x="585" y="245" fill="#0284c7" font-size="11" font-weight="bold" text-anchor="middle">Fibra Drop (Luz até o modem)</text>
-
-                <!-- Casa GPON -->
-                <rect x="680" y="220" width="150" height="70" rx="8" fill="#f1f5f9" stroke="#0284c7" stroke-width="2"/>
-                <text x="755" y="250" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">Casa (ONT / ONU)</text>
-                <text x="755" y="270" fill="#475569" font-size="11" text-anchor="middle">Converte luz dentro de casa</text>
-            </svg>
-        </div>
-    </section>
-
-    <!-- Seção 3: Tabela Comparativa -->
-    <section>
-        <h2>3. Comparativo Técnico Detalhado</h2>
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Critério Técnico</th>
-                        <th>Internet Coaxial (HFC)</th>
-                        <th>Fibra Óptica (GPON / FTTH)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Meio de Transmissão</strong></td>
-                        <td>Fibra até o bairro + Cabo Coaxial (cobre) até a casa.</td>
-                        <td>100% Fibra Óptica (vidro) da central até o roteador.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Simetria (Download vs. Upload)</strong></td>
-                        <td><strong>Assimétrica:</strong> Download alto (ex: 500 Mbps), mas Upload limitado (ex: 35 a 50 Mbps).</td>
-                        <td><strong>Alta capacidade de Upload:</strong> Frequentemente oferece planos simétricos (ex: 500 Mbps / 500 Mbps) ou upload de 50% do download.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Latência (Ping) e Jitter</strong></td>
-                        <td>Maior latência (12 ms a 30 ms+) devido à modulação RF e amplificadores no trajeto.</td>
-                        <td>Ultra baixa latência (1 ms a 6 ms em servidores locais) e variação mínima (<em>jitter</em> baixo).</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Interferência Eletromagnética</strong></td>
-                        <td><strong>Sensível:</strong> Cabos metálicos sofrem ruído de redes elétricas, motores e mau contato em conectores.</td>
-                        <td><strong>Imune:</strong> Pulsos de luz não sofrem interferência eletromagnética (EMI/RFI).</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Queda de Energia no Bairro</strong></td>
-                        <td>Se faltar luz no poste do nó óptico ou amplificador, a internet cai mesmo se você tiver nobreak.</td>
-                        <td>Rede externa é passiva: se você ligar sua ONT em um nobreak, continua navegando normalmente.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Manutenção Física</strong></td>
-                        <td>Cabo coaxial é robusto, aguenta dobras e pisoteio leve sem romper facilmente.</td>
-                        <td>Filamento de vidro é delicado; dobras muito fechadas (curvatura excessiva) atenuam ou rompem o sinal.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Capacidade da Porta / Rede</strong></td>
-                        <td>DOCSIS 3.1 suporta até ~10 Gbps down / 1-2 Gbps up compartilhados no nó.</td>
-                        <td>GPON padrão: 2.488 Gbps down / 1.244 Gbps up por porta PON (evoluindo para XGS-PON de 10 Gbps simétricos).</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-    <!-- Seção 4: Simulador Interativo -->
-    <section>
-        <h2>4. Simulador Interativo de Desempenho na Prática</h2>
-        <div class="simulator">
-            <p style="margin-bottom: 1rem;">Selecione um cenário de uso e o horário do dia para comparar como o <strong>HFC</strong> e o <strong>GPON</strong> se comportam na prática:</p>
-            
-            <div class="controls">
-                <div class="control-group">
-                    <label for="scenarioSelect">Perfil de Uso Principal:</label>
-                    <select id="scenarioSelect" onchange="updateSimulation()">
-                        <option value="streaming">Streaming 4K e Navegação Web</option>
-                        <option value="gaming">Jogos Competitivos Online (FPS/MOBA)</option>
-                        <option value="work">Home Office (Videochamadas + Backup na Nuvem)</option>
-                        <option value="creator">Criador de Conteúdo / Live Streaming (Upload Pesado)</option>
-                    </select>
-                </div>
-
-                <div class="control-group">
-                    <label for="congestionRange">Horário / Carga da Vizinhança: <span id="loadLabel">Horário Normal (40%)</span></label>
-                    <input type="range" id="congestionRange" min="1" max="3" value="2" oninput="updateSimulation()">
-                </div>
-            </div>
-
-            <div class="sim-results">
-                <div class="card hfc">
-                    <h3>Desempenho Estimado: HFC (Coaxial)</h3>
-                    <p id="hfcSummary" style="font-size: 0.95rem; margin: 0.5rem 0;"></p>
-                    <div style="margin-top: 1rem;">
-                        <small><strong>Estabilidade & Latência:</strong> <span id="hfcLatText"></span></small>
-                        <div class="metric-bar-bg">
-                            <div id="hfcLatBar" class="metric-bar-fill" style="background: #d97706; width: 70%;"></div>
-                        </div>
-                        <small><strong>Eficiência de Upload:</strong> <span id="hfcUpText"></span></small>
-                        <div class="metric-bar-bg">
-                            <div id="hfcUpBar" class="metric-bar-fill" style="background: #d97706; width: 35%;"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card gpon">
-                    <h3>Desempenho Estimado: GPON (Fibra Pura)</h3>
-                    <p id="gponSummary" style="font-size: 0.95rem; margin: 0.5rem 0;"></p>
-                    <div style="margin-top: 1rem;">
-                        <small><strong>Estabilidade & Latência:</strong> <span id="gponLatText"></span></small>
-                        <div class="metric-bar-bg">
-                            <div id="gponLatBar" class="metric-bar-fill" style="background: #0284c7; width: 95%;"></div>
-                        </div>
-                        <small><strong>Eficiência de Upload:</strong> <span id="gponUpText"></span></small>
-                        <div class="metric-bar-bg">
-                            <div id="gponUpBar" class="metric-bar-fill" style="background: #0284c7; width: 90%;"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Seção 5: Perguntas Frequentes -->
-    <section>
-        <h2>5. Mitos e Verdades (FAQ)</h2>
-        
-        <details class="faq-item">
-            <summary>1. O vendedor disse que o cabo coaxial é "fibra ótica até o poste". Isso faz diferença?</summary>
-            <p>Sim, faz bastante diferença. Embora exista fibra até o poste do quarteirão (o "H" de Híbrido no HFC), o trecho final de cobre limita a velocidade de upload, adiciona latência na conversão do sinal e deixa a conexão vulnerável a ruídos elétricos e falta de energia nos amplificadores da rua.</p>
-        </details>
-
-        <details class="faq-item">
-            <summary>2. O Wi-Fi fica mais rápido na fibra GPON do que no cabo coaxial?</summary>
-            <p>A tecnologia Wi-Fi (Wi-Fi 5, Wi-Fi 6, Wi-Fi 7) depende do roteador dentro da sua casa, não do cabo da rua. Porém, como a fibra GPON entrega menor latência e maior velocidade de upload antes mesmo do roteador, a experiência geral no Wi-Fi será mais ágil e responsiva na fibra.</p>
-        </details>
-
-        <details class="faq-item">
-            <summary>3. Em quais situações o HFC ainda pode ser uma boa opção?</summary>
-            <p>Em condomínios antigos onde a tubulação interna está obstruída e não permite passar fibra óptica nova (usando o cabo coaxial já embutido na parede), ou quando o foco do usuário é exclusivamente download (assistir filmes, baixar jogos) e o preço do plano HFC é significativamente mais barato.</p>
-        </details>
-    </section>
-
-</div>
-
-<footer>
-    Material Didático Interativo • Infraestrutura de Redes: HFC vs. GPON
-</footer>
-
-<script>
-    function updateSimulation() {
-        const scenario = document.getElementById('scenarioSelect').value;
-        const load = parseInt(document.getElementById('congestionRange').value);
-        
-        const loadLabels = {
-            1: "Madrugada / Baixo Tráfego (15%)",
-            2: "Horário Comercial / Normal (50%)",
-            3: "Horário de Pico - 19h às 23h (90%)"
-        };
-        document.getElementById('loadLabel').textContent = loadLabels[load];
-
-        let hfc = {};
-        let gpon = {};
-
-        if (scenario === 'streaming') {
-            hfc = {
-                summary: load === 3 ? "Roda 4K bem, mas o início do buffering pode levar 1-2s a mais no pico." : "Excelente desempenho para streaming 4K e downloads pesados.",
-                latText: load === 3 ? "Moderada (24 ms)" : "Boa (14 ms)",
-                latWidth: load === 3 ? "60%" : "78%",
-                upText: "Adequada para consumo (10% do down)",
-                upWidth: "40%"
-            };
-            gpon = {
-                summary: "Carregamento instantâneo de vídeos 4K/8K sem engasgos em qualquer horário.",
-                latText: "Excelente (3 ms)",
-                latWidth: "96%",
-                upText: "Alta folga de banda",
-                upWidth: "92%"
-            };
-        } else if (scenario === 'gaming') {
-            hfc = {
-                summary: load === 3 ? "Atenção: Possível aumento de jitter (oscilação de ping) no horário de pico." : "Jogável, mas com ping base naturalmente maior que na fibra.",
-                latText: load === 3 ? "Instável (28 ms + jitter)" : "Média (16 ms)",
-                latWidth: load === 3 ? "48%" : "68%",
-                upText: "Suficiente para pacotes de jogos",
-                upWidth: "45%"
-            };
-            gpon = {
-                summary: "Cenário ideal: rotas diretas em luz garantem ping mínimo e zero perda de pacotes.",
-                latText: load === 3 ? "Ultra Baixa (4 ms)" : "Ultra Baixa (2 ms)",
-                latWidth: "98%",
-                upText: "Resposta imediata",
-                upWidth: "95%"
-            };
-        } else if (scenario === 'work') {
-            hfc = {
-                summary: load === 3 ? "Se alguém subir arquivos grandes no Google Drive, a videochamada pode travar." : "Funciona bem para chamadas, mas backups na nuvem são lentos.",
-                latText: "Média (18 ms)",
-                latWidth: "65%",
-                upText: "Gargalo em envios simultâneos",
-                upWidth: "30%"
-            };
-            gpon = {
-                summary: "Videochamadas em Full HD enquanto sincroniza backups pesados sem interferência.",
-                latText: "Muito Baixa (3 ms)",
-                latWidth: "95%",
-                upText: "Alta velocidade de envio",
-                upWidth: "90%"
-            };
-        } else if (scenario === 'creator') {
-            hfc = {
-                summary: "Limitação severa: upload reduzido dificulta lives em 4K ou envio de vídeos brutos.",
-                latText: load === 3 ? "Saturada sob carga (35 ms)" : "Média (20 ms)",
-                latWidth: load === 3 ? "40%" : "62%",
-                upText: "Crítico (35-50 Mbps máx.)",
-                upWidth: "25%"
-            };
-            gpon = {
-                summary: "Upload de centenas de megabits permite lives em alta taxa de bits e uploads rápidos.",
-                latText: "Ultra Baixa (3 ms)",
-                latWidth: "96%",
-                upText: "Excelente (300 a 1000 Mbps)",
-                upWidth: "96%"
-            };
-        }
-
-        document.getElementById('hfcSummary').textContent = hfc.summary;
-        document.getElementById('hfcLatText').textContent = hfc.latText;
-        document.getElementById('hfcLatBar').style.width = hfc.latWidth;
-        document.getElementById('hfcUpText').textContent = hfc.upText;
-        document.getElementById('hfcUpBar').style.width = hfc.upWidth;
-
-        document.getElementById('gponSummary').textContent = gpon.summary;
-        document.getElementById('gponLatText').textContent = gpon.latText;
-        document.getElementById('gponLatBar').style.width = gpon.latWidth;
-        document.getElementById('gponUpText').textContent = gpon.upText;
-        document.getElementById('gponUpBar').style.width = gpon.upWidth;
+    function obterUltimoIndice() {
+      try {
+        const valor = sessionStorage.getItem(storageKey);
+        return valor !== null ? parseInt(valor, 10) : -1;
+      } catch (e) {
+        return -1;
+      }
     }
 
-    // Inicializa
-    updateSimulation();
-</script>
+    function salvarUltimoIndice(idx) {
+      try {
+        sessionStorage.setItem(storageKey, String(idx));
+      } catch (e) {
+        // Ignora se o armazenamento estiver bloqueado
+      }
+    }
 
+    function sortearIndice(total) {
+      if (total <= 1) return 0;
+      const anterior = obterUltimoIndice();
+      let idx = Math.floor(Math.random() * total);
+      if (idx === anterior) {
+        idx = (idx + 1 + Math.floor(Math.random() * (total - 1))) % total;
+      }
+      salvarUltimoIndice(idx);
+      return idx;
+    }
+
+    // Fallback visual sem texto caso a pasta "imagens/" ainda não exista
+    const fallbacks = [
+      'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/><circle cx="920" cy="220" r="160" fill="rgba(255,255,255,0.14)"/><circle cx="260" cy="600" r="220" fill="rgba(255,255,255,0.08)"/></svg>'),
+      'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ea580c"/><stop offset="100%" stop-color="#db2777"/></linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/><circle cx="300" cy="240" r="180" fill="rgba(255,255,255,0.14)"/><circle cx="880" cy="580" r="210" fill="rgba(255,255,255,0.08)"/></svg>'),
+      'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#0d9488"/></linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/><circle cx="600" cy="400" r="240" fill="rgba(255,255,255,0.12)"/></svg>')
+    ];
+
+    imgEl.addEventListener('error', () => {
+      if (!imgEl.dataset.fallback) {
+        imgEl.dataset.fallback = '1';
+        imgEl.src = fallbacks[sortearIndice(fallbacks.length)];
+      }
+    });
+
+    if (imagens.length > 0) {
+      const indice = sortearIndice(imagens.length);
+      imgEl.src = pasta + imagens[indice];
+    }
+  </script>
 </body>
 </html>
